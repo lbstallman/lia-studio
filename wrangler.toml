@@ -1,4 +1,13 @@
 name = "lia-studio"
+main = "worker.mjs"
 compatibility_date = "2025-08-01"
 [assets]
 directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/guests"]
+[[durable_objects.bindings]]
+name = "GUESTS"
+class_name = "Guests"
+[[migrations]]
+tag = "guests-v1"
+new_sqlite_classes = ["Guests"]
